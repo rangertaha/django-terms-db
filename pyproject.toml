@@ -7,7 +7,7 @@ name = "django-terms-db"
 version = "0.0.1"
 description = "A Django app providing a database of terms to look up."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
@@ -23,20 +23,49 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Internet :: WWW/HTTP",
 ]
 dependencies = [
     "Django>=5.2,<6.0",
-    "djangorestframework>=3.16",
+    "djangorestframework>=3.17",
 ]
 
 [project.urls]
 Homepage = "https://github.com/Rangertaha/django-terms-db"
 Repository = "https://github.com/Rangertaha/django-terms-db"
+Issues = "https://github.com/Rangertaha/django-terms-db/issues"
+Changelog = "https://github.com/Rangertaha/django-terms-db/blob/master/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "coverage>=7",
+    "mypy>=1.14",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["terms/migrations"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+]
+
+[tool.mypy]
+python_version = "3.12"
+exclude = ["migrations", "build", "dist"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_configs = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["terms"]

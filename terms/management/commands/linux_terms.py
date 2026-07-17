@@ -1,13 +1,6 @@
-# -*- coding:utf-8 -*-
-"""
+"""Placeholder command for collecting terms (currently a no-op)."""
 
-"""
-import json
-import datetime
-import subprocess
-
-from django.template.loader import get_template
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
