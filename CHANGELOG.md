@@ -11,9 +11,12 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
 ## [Unreleased]
 
 ### Added
-- Test suite for the `terms` app (59 tests): models and slug signals, current
+- Registered `CategoryAPIViewSet` with the API router: the REST API now
+  serves `/api/categories/` (basename `api-category`).
+- Test suite for the `terms` app (61 tests): models and slug signals,
   timestamp field behavior, admin registration and admin views, management
-  commands, HTML views/URLs, REST API viewsets, serializers, and forms.
+  commands, HTML views/URLs, REST API viewsets and router URL names,
+  serializers, and forms.
 - Ruff (lint + format) and mypy configuration in `pyproject.toml`, plus a
   `dev` dependency group (`ruff`, `mypy`, `coverage`).
 - Lint job in CI (Ruff format check, Ruff lint, mypy) alongside the test
@@ -53,6 +56,18 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
 - Unused `django-fontawesome` dependency.
 
 ### Fixed
+- Swapped timestamp semantics on `Term`: `created` used `auto_now=True`
+  (refreshed on every save) and `updated` used `auto_now_add=True` (frozen at
+  insert). Now `created` is set once at insert (`auto_now_add=True`) and
+  `updated` refreshes on every save (`auto_now=True`); migration
+  `0002_alter_term_created_alter_term_updated`.
+- `TermViewAlphabetList.template_name` was `"term_list.html"` (missing the
+  app prefix) and only rendered via the `ListView` model-template fallback;
+  now set to `"terms/term_list.html"`.
+- API router URL names (`term-list`, `term-detail`) collided with the HTML
+  views' URL names, so `reverse()` resolved to the HTML views. The router now
+  registers the Term viewset with `basename="api-term"` (names
+  `api-term-list`/`api-term-detail`); all URL paths are unchanged.
 - Serializer and form referenced non-existent model fields (`title`, `code`);
   corrected to the actual fields (`short`, `long`). `CategorySerializer` now
   uses fields that exist on `Category` (`slug`, `name`, `count`).

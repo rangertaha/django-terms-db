@@ -109,13 +109,7 @@ class TermModelTests(TestCase):
         self.assertIsNotNone(term.created)
         self.assertIsNotNone(term.updated)
 
-    def test_current_timestamp_semantics_are_swapped(self):
-        # FOLLOW-UP (known bug, intentionally NOT fixed here because the fix
-        # changes behavior and requires a migration): the model declares
-        # ``created`` with auto_now=True (refreshes on EVERY save) and
-        # ``updated`` with auto_now_add=True (set ONCE at insert) -- the exact
-        # opposite of the conventional semantics. This test pins the current
-        # behavior as-is; it must be inverted when the field options are fixed.
+    def test_timestamp_semantics(self):
         term = Term.objects.create(long="Kernel")
         original_created = term.created
         original_updated = term.updated
@@ -123,7 +117,7 @@ class TermModelTests(TestCase):
         term.description = "The core of an operating system."
         term.save()
         term.refresh_from_db()
-        # "created" moves forward on update (auto_now=True today).
-        self.assertGreater(term.created, original_created)
-        # "updated" is frozen at insert time (auto_now_add=True today).
-        self.assertEqual(term.updated, original_updated)
+        # "created" is set once at insert time (auto_now_add=True).
+        self.assertEqual(term.created, original_created)
+        # "updated" moves forward on every save (auto_now=True).
+        self.assertGreater(term.updated, original_updated)

@@ -69,8 +69,8 @@ class Term(models.Model):
     categories = models.ManyToManyField(Category, blank=True, related_name="terms")
 
     # Metadata
-    created = models.DateTimeField(_("Created"), auto_now=True, auto_now_add=False)
-    updated = models.DateTimeField(_("Updated"), auto_now=False, auto_now_add=True)
+    created = models.DateTimeField(_("Created"), auto_now_add=True)
+    updated = models.DateTimeField(_("Updated"), auto_now=True)
     active = models.BooleanField(_("Active"), default=False)
 
     class Meta:

@@ -1,11 +1,10 @@
 """Tests for the terms app REST API (serializers and viewsets)."""
 
 from django.test import TestCase
-from rest_framework.test import APIRequestFactory
+from django.urls import reverse
 
 from terms.models import Category, Term
 from terms.serializers import CategorySerializer, TermSerializer
-from terms.views import CategoryAPIViewSet
 
 
 class TermSerializerTests(TestCase):
@@ -80,12 +79,22 @@ class TermAPIViewSetTests(TestCase):
 
 
 class CategoryAPIViewSetTests(TestCase):
-    # The router only registers the Term viewset, so the Category viewset is
-    # exercised directly rather than through a URL.
-    def test_list_action(self):
+    def test_list_endpoint(self):
         Category.objects.create(name="Networking")
-        view = CategoryAPIViewSet.as_view({"get": "list"})
-        request = APIRequestFactory().get("/api/categories/")
-        response = view(request)
+        response = self.client.get("/api/categories/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data[0]["name"], "Networking")
+        self.assertEqual(response.json()[0]["name"], "Networking")
+
+
+class RouterURLNameTests(TestCase):
+    # The API routes use distinct basenames ("api-term", "api-category") so
+    # their URL names no longer collide with the HTML views' "term-list" and
+    # "term-detail" names; reversing each name is unambiguous.
+    def test_api_names_reverse_to_api_urls(self):
+        self.assertEqual(reverse("api-term-list"), "/api/terms/")
+        self.assertEqual(reverse("api-term-detail", args=[1]), "/api/terms/1/")
+        self.assertEqual(reverse("api-category-list"), "/api/categories/")
+
+    def test_html_names_reverse_to_html_urls(self):
+        self.assertEqual(reverse("term-list"), "/")
+        self.assertEqual(reverse("term-detail", args=[1, "slug"]), "/detail/1/slug")

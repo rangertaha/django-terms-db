@@ -72,11 +72,8 @@ class TermAlphabetListViewTests(TestCase):
     def test_url_resolves_single_letter(self):
         self.assertEqual(reverse("term-alphabet-list", args=["d"]), "/d")
 
-    def test_get_renders_via_model_template_fallback(self):
-        # Note: TermViewAlphabetList sets template_name = "term_list.html"
-        # (missing the "terms/" app prefix). That template does not exist, but
-        # ListView also offers the model-derived "terms/term_list.html" as a
-        # fallback candidate, so the page still renders.
+    def test_get_renders_app_template(self):
+        self.assertEqual(TermViewAlphabetList.template_name, "terms/term_list.html")
         response = self.client.get(reverse("term-alphabet-list", args=["D"]))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "terms/term_list.html")

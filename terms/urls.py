@@ -1,10 +1,17 @@
 from django.urls import include, path, re_path
 from rest_framework import routers
 
-from .views import TermAPIViewSet, TermViewAlphabetList, TermViewDetail, TermViewList
+from .views import (
+    CategoryAPIViewSet,
+    TermAPIViewSet,
+    TermViewAlphabetList,
+    TermViewDetail,
+    TermViewList,
+)
 
 router = routers.DefaultRouter()
-router.register(r"terms", TermAPIViewSet)
+router.register(r"terms", TermAPIViewSet, basename="api-term")
+router.register(r"categories", CategoryAPIViewSet, basename="api-category")
 
 
 urlpatterns = [

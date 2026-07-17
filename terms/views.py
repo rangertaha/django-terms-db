@@ -16,7 +16,7 @@ class TermViewDetail(DetailView):
 
 class TermViewAlphabetList(ListView):
     model = Term
-    template_name = "term_list.html"
+    template_name = "terms/term_list.html"
     paginate_by = 50
 
     def get_queryset(self):

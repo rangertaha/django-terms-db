@@ -14,7 +14,8 @@ pages, the Django admin, and a REST API.
 - `Term` and `Category` models with automatic slug generation
 - List, alphabetical-index, search, and detail views with templates
 - Django admin integration for both models
-- A REST API (`/api/terms/`) built on Django REST Framework
+- A REST API (`/api/terms/`, `/api/categories/`) built on Django REST
+  Framework
 - `collect_terms` and `linux_terms` management command stubs
 
 ## Install
@@ -67,7 +68,8 @@ With the URLs mounted at `terms/`, the app serves:
 | `terms/` | Paginated term list; filter with `?q=<text>` |
 | `terms/<letter>` | Terms whose long name starts with `<letter>` |
 | `terms/detail/<pk>/<slug>` | Term detail page |
-| `terms/api/terms/` | REST API (list/create/retrieve/update/delete) |
+| `terms/api/terms/` | Terms REST API (list/create/retrieve/update/delete) |
+| `terms/api/categories/` | Categories REST API (list/create/retrieve/update/delete) |
 
 ## Configuration
 
