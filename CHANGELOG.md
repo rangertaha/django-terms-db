@@ -19,6 +19,9 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
 - Lint job in CI (Ruff format check, Ruff lint, mypy) alongside the test
   matrix.
 - Project URLs (`Issues`, `Changelog`) in the package metadata.
+- Initial database migration for the `terms` app (`0001_initial`).
+- GitHub Actions CI test matrix and a PyPI publish workflow using Trusted
+  Publishing (OIDC).
 
 ### Changed
 - Rewrote the README: what-it-is summary, badges, install/usage/configuration
@@ -30,9 +33,8 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
   Django stays on the **5.2 LTS** line (resolves to 5.2.16).
 - Removed obsolete `# -*- coding: utf-8 -*-` declarations (Ruff pyupgrade
   pass for the Python 3.12 baseline).
-- Target **Django 5.2 LTS** and **Django REST Framework 3.16+** (previously
+- Target **Django 5.2 LTS** and **Django REST Framework** (previously
   Django 1.9 / DRF 3.3).
-- Set `requires-python = ">=3.10"` (supported Python window per SPEC 0).
 - Migrated packaging from `setup.py`/`MANIFEST.in`/`requirements.txt` to a
   PEP 621 `pyproject.toml` with the Hatchling build backend.
 - Modernized app code to the Django 5.2 baseline:
@@ -47,15 +49,10 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
   - f-strings and plain `super()`
 - Set `DEFAULT_AUTO_FIELD = BigAutoField` in the example project.
 
+### Removed
+- Unused `django-fontawesome` dependency.
+
 ### Fixed
 - Serializer and form referenced non-existent model fields (`title`, `code`);
   corrected to the actual fields (`short`, `long`). `CategorySerializer` now
   uses fields that exist on `Category` (`slug`, `name`, `count`).
-
-### Added
-- Initial database migration for the `terms` app (`0001_initial`).
-- GitHub Actions CI (test matrix across Python 3.10–3.13) and a PyPI publish
-  workflow using Trusted Publishing (OIDC).
-
-### Removed
-- Unused `django-fontawesome` dependency.

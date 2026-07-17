@@ -69,6 +69,7 @@ warn_unused_configs = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["terms"]
+exclude = ["terms/tests"]
 
 [tool.hatch.build.targets.sdist]
 include = [
