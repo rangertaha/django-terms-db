@@ -10,6 +10,8 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
 
 ## [Unreleased]
 
+
+## [0.1.0] - 2026-12-13
 ### Added
 - Registered `CategoryAPIViewSet` with the API router: the REST API now
   serves `/api/categories/` (basename `api-category`).
