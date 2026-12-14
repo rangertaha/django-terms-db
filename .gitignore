@@ -48,6 +48,7 @@ htmlcov/
 .cache
 nosetests.xml
 coverage.xml
+coverage.json
 *,cover
 .hypothesis/
 
@@ -70,3 +71,8 @@ target/
 .ipynb_checkpoints
 
 .idea/
+
+# Plans
+plans/
+PLAN.md
+*.plan.md
