@@ -4,6 +4,8 @@ from .models import Category, Term
 
 
 class TermSerializer(serializers.HyperlinkedModelSerializer):
+    """Term fields, with categories as their names."""
+
     categories = serializers.StringRelatedField(many=True)
 
     class Meta:
@@ -20,6 +22,8 @@ class TermSerializer(serializers.HyperlinkedModelSerializer):
 
 
 class CategorySerializer(serializers.HyperlinkedModelSerializer):
+    """Category slug, name and count."""
+
     class Meta:
         model = Category
         fields = ("slug", "name", "count")

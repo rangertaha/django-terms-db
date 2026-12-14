@@ -7,6 +7,8 @@ from .serializers import CategorySerializer, TermSerializer
 
 
 class TermViewDetail(DetailView):
+    """Detail page for one term."""
+
     model = Term
 
     def get_context_data(self, **kwargs):
@@ -16,6 +18,8 @@ class TermViewDetail(DetailView):
 
 
 class TermViewAlphabetList(ListView):
+    """Terms whose long name starts with the letter in the URL."""
+
     model = Term
     template_name = "terms/term_list.html"
     paginate_by = 50
@@ -32,6 +36,8 @@ class TermViewAlphabetList(ListView):
 
 
 class TermViewList(ListView):
+    """All terms, or those matching the ``q`` query parameter."""
+
     model = Term
     paginate_by = 50
 

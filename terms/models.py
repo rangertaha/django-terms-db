@@ -44,6 +44,8 @@ ALPHABET_CHOICES = tuple((a, a) for a in get_alphabet())
 
 
 class Category(models.Model):
+    """A group of terms. ``slug`` is set from ``name`` on the first save."""
+
     slug = models.SlugField(max_length=32, unique=True, blank=True, null=True)
     name = models.CharField(max_length=32, blank=True, null=True)
     count = models.IntegerField(default=0)
@@ -57,6 +59,12 @@ class Category(models.Model):
 
 
 class Term(models.Model):
+    """A term with its ``short`` name (such as an acronym) and ``long`` name.
+
+    ``slug`` is set from ``long`` on the first save. Terms are ordered by
+    ``rank``.
+    """
+
     alphabet = models.CharField(
         max_length=4, blank=True, null=True, choices=ALPHABET_CHOICES
     )
