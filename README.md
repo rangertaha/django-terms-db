@@ -1,41 +1,49 @@
 # django-terms-db
 
-[![CI](https://github.com/Rangertaha/django-terms-db/actions/workflows/ci.yml/badge.svg)](https://github.com/Rangertaha/django-terms-db/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://www.python.org/)
-[![Django](https://img.shields.io/badge/django-5.2%20LTS-092e20)](https://www.djangoproject.com/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/rangertaha/django-terms-db/actions/workflows/ci.yml/badge.svg)](https://github.com/rangertaha/django-terms-db/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/django-terms-db/coverage.json)](https://github.com/rangertaha/django-terms-db/actions/workflows/pages.yml)
+[![PyPI](https://img.shields.io/pypi/v/django-terms-db)](https://pypi.org/project/django-terms-db/)
+[![Python](https://img.shields.io/pypi/pyversions/django-terms-db)](https://pypi.org/project/django-terms-db/)
+[![Docs](https://img.shields.io/badge/docs-github%20pages-blue)](https://rangertaha.github.io/django-terms-db/)
+[![License](https://img.shields.io/github/license/rangertaha/django-terms-db)](LICENSE)
 
-A reusable Django app that stores a database of terms (acronyms, glossary
-entries) with categories, and exposes them through browsable list/detail
-pages, the Django admin, and a REST API.
+A Django app for a database of terms to look up, like acronyms and glossary
+entries. Terms are grouped into categories and served through list and detail
+pages, the Django admin and a REST API.
 
-## What it provides
+* `Term` and `Category` models with slugs set on save
+* List, search, letter index and detail pages
+* Admin for both models
+* REST API at `api/terms/` and `api/categories/`, read-only unless the user
+  has the model permissions
 
-- `Term` and `Category` models with automatic slug generation
-- List, alphabetical-index, search, and detail views with templates
-- Django admin integration for both models
-- A REST API (`/api/terms/`, `/api/categories/`) built on Django REST
-  Framework
-- `collect_terms` and `linux_terms` management command stubs
+Docs: https://rangertaha.github.io/django-terms-db/
 
-## Install
+## Requirements
+
+* Python 3.12+
+* [Django](https://www.djangoproject.com/) 5.2
+* [Django REST Framework](https://www.django-rest-framework.org/) 3.18
+
+## Installation
 
 ```bash
 pip install django-terms-db
 ```
 
-Then add the app (and Django REST Framework) to `INSTALLED_APPS` in your
-project settings:
+## Configuration
+
+Add the app and Django REST Framework to `INSTALLED_APPS`:
 
 ```python
 INSTALLED_APPS = [
     # ...
-    "terms",
     "rest_framework",
+    "terms",
 ]
 ```
 
-Wire up the URLs and run the migrations:
+Include the URLs and run the migrations:
 
 ```python
 # urls.py
@@ -50,56 +58,43 @@ urlpatterns = [
 python manage.py migrate terms
 ```
 
+The templates extend your project's `base.html` and include
+`snippets/navbar.html` and `snippets/pagination.html`. See
+`example/templates/` for a working set.
+
 ## Usage
 
 ```python
 from terms.models import Category, Term
 
-category = Category.objects.create(name="Networking")   # slug: "networking"
+category = Category.objects.create(name="Networking")
 term = Term.objects.create(short="DNS", long="Domain Name System")
 term.categories.add(category)
-term.slug  # "domain-name-system" (generated on save)
+term.slug  # "domain-name-system"
 ```
 
-With the URLs mounted at `terms/`, the app serves:
+With the URLs under `terms/` you get:
 
-| URL | Description |
-| --- | --- |
-| `terms/` | Paginated term list; filter with `?q=<text>` |
-| `terms/<letter>` | Terms whose long name starts with `<letter>` |
-| `terms/detail/<pk>/<slug>` | Term detail page |
-| `terms/api/terms/` | Terms REST API (list/create/retrieve/update/delete) |
-| `terms/api/categories/` | Categories REST API (list/create/retrieve/update/delete) |
+* `terms/` paginated list, search with `?q=dns`
+* `terms/d` terms starting with a letter
+* `terms/detail/<pk>/<slug>` one term
+* `terms/api/terms/` and `terms/api/categories/` the REST API
 
-## Configuration
-
-The app works without extra settings. The templates extend a `base.html`
-template and include `snippets/navbar.html` and `snippets/pagination.html`,
-so provide those in your project (see `example/templates/` for a working
-reference) or override `terms/term_list.html` and `terms/term_detail.html`.
+Anyone can read from the API. Writes need the `add`, `change` or `delete`
+permission on the model.
 
 ## Development
 
-The repository ships an example project (`example/`) used as the test
-harness. Dependencies are managed with [uv](https://docs.astral.sh/uv/):
+The `example/` project is the test harness and a demo site.
 
 ```bash
-uv venv
-uv pip install -e . --group dev
+uv sync --group dev
+uv run pytest
+uv run ruff check . && uv run ruff format --check . && uv run mypy
 
-# Run the test suite
-cd example && uv run python manage.py test terms
-
-# Coverage
-cd example && uv run coverage run --source=terms manage.py test terms && uv run coverage report
-
-# Lint / format / type-check
-uvx ruff format .
-uvx ruff check .
-uv run mypy terms
-
-# Run the demo site
-cd example && uv run python manage.py migrate && uv run python manage.py runserver
+cd example
+uv run python manage.py migrate
+uv run python manage.py runserver
 ```
 
 ## License
