@@ -29,6 +29,10 @@ class TermListViewTests(TestCase):
         response = self.client.get(reverse("term-list"), {"q": "domain"})
         self.assertEqual(list(response.context["object_list"]), [self.dns])
 
+    def test_search_query_matches_short(self):
+        response = self.client.get(reverse("term-list"), {"q": "dns"})
+        self.assertEqual(list(response.context["object_list"]), [self.dns])
+
     def test_search_query_with_no_match_is_empty(self):
         response = self.client.get(reverse("term-list"), {"q": "nope-nothing"})
         self.assertEqual(list(response.context["object_list"]), [])

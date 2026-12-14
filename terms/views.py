@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.views.generic import DetailView, ListView
 from rest_framework import viewsets
 
@@ -35,12 +36,12 @@ class TermViewList(ListView):
     paginate_by = 50
 
     def get_queryset(self):
-        if self.request.GET.get("q"):
+        query = self.request.GET.get("q")
+        if query:
             return self.model.objects.filter(
-                long__icontains=self.request.GET["q"]
+                Q(short__icontains=query) | Q(long__icontains=query)
             ).distinct()
-        else:
-            return self.model.objects.all()
+        return self.model.objects.all()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
