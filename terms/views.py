@@ -20,12 +20,9 @@ class TermViewAlphabetList(ListView):
     paginate_by = 50
 
     def get_queryset(self):
-        if self.kwargs["alphabet"]:
-            return self.model.objects.filter(
-                long__startswith=self.kwargs["alphabet"]
-            ).distinct()
-        else:
-            return self.model.objects.filter(long__icontains="a").distinct()
+        return self.model.objects.filter(
+            long__istartswith=self.kwargs["alphabet"]
+        ).distinct()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
