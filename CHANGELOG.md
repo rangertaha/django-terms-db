@@ -5,11 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-No version has been tagged or published yet; all work to date (initial
-development in 2016 and the 2026 modernization) is listed under Unreleased.
-
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+### Changed
+- The REST API is read-only for anonymous users. Creating, changing or
+  deleting terms and categories needs the model's add, change or delete
+  permission (`DjangoModelPermissionsOrAnonReadOnly`). Before, anyone could
+  write.
+- Search (`?q=`) matches the short name as well as the long name.
+- Raised the floors to Django 5.2.20 and Django REST Framework 3.18.3.
+- `terms.__version__` is the package version; it said 0.0.1 in 0.1.0.
+
+### Removed
+- The `collect_terms` and `linux_terms` management commands, which did
+  nothing.
+- The `snippets/disqus.html` include from `terms/term_detail.html`.
+- `terms.get_version()` and `terms.__version_info__`.
+
+### Fixed
+- The letter index (`/<letter>`) was case-sensitive on PostgreSQL, so the
+  lowercase links in the templates found nothing.
+- A category or term saved without a name got the slug `none`, and a second
+  nameless category failed the unique slug constraint.
+- The detail page raised `TemplateDoesNotExist` in projects without a
+  `snippets/disqus.html` template.
 
 ## [0.1.0] - 2026-12-13
 ### Added
@@ -73,3 +93,7 @@ development in 2016 and the 2026 modernization) is listed under Unreleased.
 - Serializer and form referenced non-existent model fields (`title`, `code`);
   corrected to the actual fields (`short`, `long`). `CategorySerializer` now
   uses fields that exist on `Category` (`slug`, `name`, `count`).
+
+[Unreleased]: https://github.com/rangertaha/django-terms-db/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/rangertaha/django-terms-db/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/rangertaha/django-terms-db/releases/tag/v0.1.0
