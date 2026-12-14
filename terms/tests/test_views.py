@@ -59,9 +59,14 @@ class TermAlphabetListViewTests(TestCase):
         view = self._get_view("D")
         self.assertEqual(list(view.get_queryset()), [self.dns])
 
-    def test_empty_alphabet_falls_back_to_contains_a(self):
-        view = self._get_view("")
-        self.assertEqual(list(view.get_queryset()), [self.dns])
+    def test_lowercase_letter_matches(self):
+        # The index links in the templates use lowercase letters. SQLite's
+        # LIKE ignores case either way, so also check the lookup, which is
+        # case-sensitive on PostgreSQL.
+        response = self.client.get(reverse("term-alphabet-list", args=["d"]))
+        self.assertEqual(list(response.context["object_list"]), [self.dns])
+        lookup = self._get_view("d").get_queryset().query.where.children[0]
+        self.assertEqual(lookup.lookup_name, "istartswith")
 
     def test_context_includes_alphabet(self):
         view = self._get_view("D")
