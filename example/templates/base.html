@@ -30,6 +30,7 @@
         <div class="row">
             <div class="col-sm-2">{% block lsidebar %}{% endblock %}</div>
             <div class="col-sm-8">
+                {% block breadcrumb %}{% endblock %}
                 {% block content %}{% endblock %}
             </div>
             <div class="col-sm-2">{% block rsidebar %}{% endblock %}</div>
