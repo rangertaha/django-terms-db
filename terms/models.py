@@ -83,12 +83,12 @@ class Term(models.Model):
 @receiver(pre_save, sender=Term)
 def pre_term(sender, **kwargs):
     term = kwargs["instance"]
-    if not term.slug:
+    if not term.slug and term.long:
         term.slug = slugify(term.long)
 
 
 @receiver(pre_save, sender=Category)
 def slugify_category_name(sender, **kwargs):
     category = kwargs["instance"]
-    if not category.slug:
+    if not category.slug and category.name:
         category.slug = slugify(category.name)

@@ -44,6 +44,12 @@ class CategoryModelTests(TestCase):
         category = Category.objects.create(name="Operating Systems")
         self.assertEqual(category.slug, "operating-systems")
 
+    def test_categories_without_names_can_coexist(self):
+        first = Category.objects.create()
+        second = Category.objects.create()
+        self.assertIsNone(first.slug)
+        self.assertIsNone(second.slug)
+
     def test_existing_slug_is_preserved(self):
         category = Category.objects.create(name="Networking", slug="custom")
         self.assertEqual(category.slug, "custom")
@@ -74,6 +80,10 @@ class TermModelTests(TestCase):
     def test_slug_generated_from_long_on_save(self):
         term = Term.objects.create(short="DNS", long="Domain Name System")
         self.assertEqual(term.slug, "domain-name-system")
+
+    def test_no_slug_without_long_name(self):
+        term = Term.objects.create(short="DNS")
+        self.assertIsNone(term.slug)
 
     def test_existing_slug_is_preserved(self):
         term = Term.objects.create(long="Domain Name System", slug="dns")

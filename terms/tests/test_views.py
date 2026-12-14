@@ -29,6 +29,11 @@ class TermListViewTests(TestCase):
         response = self.client.get(reverse("term-list"), {"q": "domain"})
         self.assertEqual(list(response.context["object_list"]), [self.dns])
 
+    def test_term_without_slug_links_to_detail(self):
+        term = Term.objects.create(short="TTY", rank=5)
+        response = self.client.get(reverse("term-list"))
+        self.assertContains(response, f'href="/detail/{term.pk}/"')
+
     def test_search_query_matches_short(self):
         response = self.client.get(reverse("term-list"), {"q": "dns"})
         self.assertEqual(list(response.context["object_list"]), [self.dns])
