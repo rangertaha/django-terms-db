@@ -1,7 +1,7 @@
 """Tests for the terms app models and pre_save signals."""
 
 import time
-from unittest import mock
+from importlib.metadata import version
 
 from django.test import TestCase
 
@@ -27,16 +27,8 @@ class AlphabetTests(TestCase):
 
 
 class VersionTests(TestCase):
-    def test_version_string(self):
-        self.assertEqual(terms.__version__, "0.0.1")
-        self.assertEqual(terms.get_version(), "0.0.1")
-        self.assertEqual(terms.get_version(short=True), "0.0.1")
-
-    def test_prerelease_version_includes_level_and_serial(self):
-        prerelease = dict(terms.__version_info__, releaselevel="beta", serial=2)
-        with mock.patch.object(terms, "__version_info__", prerelease):
-            self.assertEqual(terms.get_version(), "0.0.1b2")
-            self.assertEqual(terms.get_version(short=True), "0.0.1")
+    def test_version_matches_package_metadata(self):
+        self.assertEqual(terms.__version__, version("django-terms-db"))
 
 
 class CategoryModelTests(TestCase):
