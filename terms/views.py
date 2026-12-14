@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.views.generic import DetailView, ListView
-from rest_framework import viewsets
+from rest_framework import permissions, viewsets
 
 from .models import Category, Term
 from .serializers import CategorySerializer, TermSerializer
@@ -58,18 +58,17 @@ class CategoryViewList(ListView):
 
 
 class TermAPIViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows users to be viewed or edited.
-    """
+    """Terms API. Anyone can read; writes need the model's add/change/delete
+    permission."""
 
+    permission_classes = [permissions.DjangoModelPermissionsOrAnonReadOnly]
     queryset = Term.objects.all().order_by("-rank")
     serializer_class = TermSerializer
 
 
 class CategoryAPIViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows users to b
-    """
+    """Categories API, with the same permissions as the terms API."""
 
+    permission_classes = [permissions.DjangoModelPermissionsOrAnonReadOnly]
     queryset = Category.objects.all()
     serializer_class = CategorySerializer

@@ -1,5 +1,6 @@
 """Tests for the terms app REST API (serializers and viewsets)."""
 
+from django.contrib.auth.models import Permission, User
 from django.test import TestCase
 from django.urls import reverse
 
@@ -67,7 +68,22 @@ class TermAPIViewSetTests(TestCase):
         longs = [item["long"] for item in response.json()]
         self.assertEqual(longs, ["Zsh", "Awk"])
 
+    def test_anonymous_cannot_create_or_delete(self):
+        response = self.client.post("/api/terms/", {"long": "Secure Shell"})
+        self.assertEqual(response.status_code, 403)
+        response = self.client.delete(f"/api/terms/{self.low.pk}/")
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(Term.objects.count(), 2)
+
+    def test_user_without_permission_cannot_create(self):
+        self.client.force_login(User.objects.create_user("reader"))
+        response = self.client.post("/api/terms/", {"long": "Secure Shell"})
+        self.assertEqual(response.status_code, 403)
+
     def test_create_term(self):
+        user = User.objects.create_user("editor")
+        user.user_permissions.add(Permission.objects.get(codename="add_term"))
+        self.client.force_login(user)
         response = self.client.post(
             "/api/terms/",
             {"short": "SSH", "long": "Secure Shell", "description": "Remote login."},
@@ -84,6 +100,11 @@ class CategoryAPIViewSetTests(TestCase):
         response = self.client.get("/api/categories/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()[0]["name"], "Networking")
+
+    def test_anonymous_cannot_create(self):
+        response = self.client.post("/api/categories/", {"name": "Networking"})
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(Category.objects.exists())
 
 
 class RouterURLNameTests(TestCase):
