@@ -108,9 +108,8 @@ class CategoryAPIViewSetTests(TestCase):
 
 
 class RouterURLNameTests(TestCase):
-    # The API routes use distinct basenames ("api-term", "api-category") so
-    # their URL names no longer collide with the HTML views' "term-list" and
-    # "term-detail" names; reversing each name is unambiguous.
+    # The HTML views own "term-list" and "term-detail"; the API routes use
+    # the "api-" basenames.
     def test_api_names_reverse_to_api_urls(self):
         self.assertEqual(reverse("api-term-list"), "/api/terms/")
         self.assertEqual(reverse("api-term-detail", args=[1]), "/api/terms/1/")
