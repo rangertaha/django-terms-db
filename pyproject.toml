@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "django-terms-db"
-version = "0.1.0"
+dynamic = ["version"]
 description = "A Django app providing a database of terms to look up."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -29,22 +29,36 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP",
 ]
 dependencies = [
-    "Django>=5.2,<6.0",
-    "djangorestframework>=3.17",
+    "Django>=5.2.20,<6.0",
+    "djangorestframework>=3.18.3",
+]
+
+[project.optional-dependencies]
+docs = [
+    "furo>=2025.12.19",
+    "myst-parser>=5.2,<6",
+    "sphinx>=8.2,<10",
 ]
 
 [project.urls]
-Homepage = "https://github.com/Rangertaha/django-terms-db"
-Repository = "https://github.com/Rangertaha/django-terms-db"
-Issues = "https://github.com/Rangertaha/django-terms-db/issues"
-Changelog = "https://github.com/Rangertaha/django-terms-db/blob/master/CHANGELOG.md"
+Homepage = "https://github.com/rangertaha/django-terms-db"
+Documentation = "https://rangertaha.github.io/django-terms-db/"
+Repository = "https://github.com/rangertaha/django-terms-db"
+Issues = "https://github.com/rangertaha/django-terms-db/issues"
+Changelog = "https://github.com/rangertaha/django-terms-db/blob/master/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
-    "coverage>=7",
-    "mypy>=1.14",
-    "ruff>=0.8",
+    "mypy>=2.4.1",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "pytest-django>=4.14",
+    "ruff>=0.17.7",
 ]
+
+[tool.uv]
+# The version is read from terms/__init__.py, so rebuild when it changes.
+cache-keys = [{ file = "pyproject.toml" }, { file = "terms/__init__.py" }]
 
 [tool.ruff]
 target-version = "py312"
@@ -60,12 +74,26 @@ select = [
     "B",   # flake8-bugbear
 ]
 
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "settings"
+pythonpath = ["example"]
+testpaths = ["terms/tests"]
+addopts = "--cov=terms --cov-report=term-missing --cov-fail-under=80"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.coverage.run]
+omit = ["terms/migrations/*", "terms/tests/*"]
+
 [tool.mypy]
+files = ["terms"]
 python_version = "3.12"
 exclude = ["migrations", "build", "dist"]
 ignore_missing_imports = true
 check_untyped_defs = true
 warn_unused_configs = true
+
+[tool.hatch.version]
+path = "terms/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["terms"]
@@ -76,4 +104,5 @@ include = [
     "/terms",
     "/README.md",
     "/LICENSE",
+    "/CHANGELOG.md",
 ]
