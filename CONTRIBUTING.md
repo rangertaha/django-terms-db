@@ -11,7 +11,11 @@ the test harness and a demo site.
 uv sync --group dev
 ```
 
-Run the same checks CI runs before opening a pull request:
+Run `make` to list the development tasks. Before opening a pull request,
+use `make check` to run the CI checks for your Python version, including
+the documentation build and dependency audit.
+
+To run just the code checks and tests directly:
 
 ```sh
 uv run ruff check .
